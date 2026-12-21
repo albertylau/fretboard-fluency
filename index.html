@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="Albert Lau">
+  <title>Fretboard Fluency</title>
+  <meta name="theme-color" content="#161616">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fretboard">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Fretboard Fluency</h1>
+    <p>Find the requested scale degree. The blue dot is your reference (the tonic by default).</p>
+  </header>
+
+  <main>
+    <section class="card game" aria-label="Question">
+      <div class="prompt">
+        <div id="mode" class="mode"></div>
+        <div id="degree" class="degree"></div>
+      </div>
+      <svg id="board" role="group" aria-label="Fretboard pattern"></svg>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+      <div class="nav">
+        <button id="prev" type="button" hidden>Previous</button>
+        <button id="next" type="button" disabled>Next (Enter)</button>
+      </div>
+    </section>
+
+    <aside>
+      <section class="card">
+        <h2>Modes</h2>
+        <div class="row">
+          <button id="all" type="button" class="small">Select all</button>
+          <button id="none" type="button" class="small">Deselect all</button>
+        </div>
+        <div id="modes"></div>
+        <label class="sound"><input id="sound" type="checkbox" checked> Play note on click</label>
+        <label class="opt"><input id="review" type="checkbox"> Review mode: show every degree, no quiz</label>
+        <label class="opt">Fretboard
+          <select id="orient">
+            <option value="horizontal">horizontal</option>
+            <option value="vertical">vertical</option>
+          </select>
+        </label>
+        <label class="opt">Blue dot marks
+          <select id="marked">
+            <option value="0">the tonic (1)</option>
+            <option value="1">the 2nd degree</option>
+            <option value="2">the 3rd degree</option>
+            <option value="3">the 4th degree</option>
+            <option value="4">the 5th degree</option>
+            <option value="5">the 6th degree</option>
+            <option value="6">the 7th degree</option>
+            <option value="random">a random degree</option>
+          </select>
+        </label>
+        <label class="opt"><input id="all-instances" type="checkbox"> Require every instance of the degree</label>
+      </section>
+
+      <section class="card">
+        <h2>Score</h2>
+        <dl class="stats">
+          <div><dt>Correct</dt><dd><span id="s-correct">0</span> / <span id="s-total">0</span></dd></div>
+          <div><dt>Accuracy</dt><dd id="s-acc">–</dd></div>
+          <div><dt>Streak</dt><dd id="s-streak">0</dd></div>
+          <div><dt>Best streak</dt><dd id="s-best">0</dd></div>
+          <div><dt>Avg time</dt><dd id="s-time">–</dd></div>
+        </dl>
+        <button id="reset" type="button" class="small">Reset score</button>
+      </section>
+    </aside>
+  </main>
+
+  <footer>Created by Albert Lau</footer>
+
+  <script src="patterns.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Offline support when served over https (or localhost); ignored in the iOS app wrapper.
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    }
+  </script>
+</body>
+</html>
