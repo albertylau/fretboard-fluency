@@ -1,6 +1,6 @@
 // Service worker: caches the whole app on first visit so it works with no connection.
 // Bump CACHE whenever any app file changes so installed copies pick up the update.
-var CACHE = 'fretboard-fluency-v3';
+var CACHE = 'fretboard-fluency-v4';
 var FILES = ['./', 'index.html', 'style.css', 'patterns.js', 'app.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 

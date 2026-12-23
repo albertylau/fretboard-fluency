@@ -34,7 +34,8 @@
         if (valid.length) return new Set(valid);
       }
     } catch (e) { /* storage unavailable */ }
-    return new Set(allModes.map(function (a) { return a.key; }));
+    // Default: Ionian only.
+    return new Set(allModes.filter(function (a) { return a.mode.id === 'ionian'; }).map(function (a) { return a.key; }));
   }
   function saveSelected() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(selected))); } catch (e) { /* ignore */ }
@@ -352,7 +353,7 @@
     refreshQuestion();
   }
 
-  try { el.allInst.checked = localStorage.getItem(ALL_KEY) === '1'; } catch (e) { /* ignore */ }
+  try { var sa = localStorage.getItem(ALL_KEY); el.allInst.checked = sa === null ? true : sa === '1'; } catch (e) { /* ignore */ }
   el.allInst.addEventListener('change', function () {
     try { localStorage.setItem(ALL_KEY, el.allInst.checked ? '1' : '0'); } catch (e) { /* ignore */ }
     next();
