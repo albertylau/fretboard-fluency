@@ -39,7 +39,11 @@ aside { display: grid; gap: 16px; }
 
 .dot { cursor: pointer; outline: none; }
 .dot circle { fill: var(--card); stroke: var(--dot); stroke-width: 4; transition: fill .15s; }
-.dot:hover circle, .dot:focus-visible circle { fill: color-mix(in srgb, var(--tonic) 22%, var(--card)); }
+.dot:focus-visible circle { fill: color-mix(in srgb, var(--tonic) 22%, var(--card)); }
+/* Hover tint only on devices with a real pointer: on touch screens :hover sticks to the last tap. */
+@media (hover: hover) {
+  .dot:hover circle { fill: color-mix(in srgb, var(--tonic) 22%, var(--card)); }
+}
 .dot.marked circle { fill: var(--tonic); stroke: var(--dot); }
 .dot .lbl {
   font: 700 17px system-ui, sans-serif; fill: var(--ink);
